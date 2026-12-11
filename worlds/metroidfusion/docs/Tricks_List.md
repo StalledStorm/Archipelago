@@ -1,7 +1,9 @@
 # Metroid Fusion Tricks List
 
-These tricks have been largely compiled by the [Randovania team](https://github.com/randovania/randovania/tree/main/randovania/games/fusion/logic_database), with edits and adjustments as necessary to facilitate 
-Archipelago's systems. If you find that a difficulty level needs adjusting, we welcome any feedback.
+These tricks have been largely compiled by the 
+[Randovania team](https://github.com/randovania/randovania/tree/main/randovania/games/fusion/logic_database), 
+with edits and adjustments as necessary to facilitate Archipelago's systems. If you find that a difficulty level needs 
+adjusting, we welcome any feedback.
 
 It is planned to have a video demonstration for most, if not all, of the tricks listed in this document. If you would 
 like to submit a video, it must meet the following:
@@ -12,6 +14,7 @@ like to submit a video, it must meet the following:
   - Audio must not distract from the trick being performed
 - Optionally shows live input feedback, such as an input overlay, that does not affect viewing the trick being 
   performed
+  - For trick difficulties higher than Beginner, this is required to be present
 
 ## Available Trick Types
 ### Combat
@@ -220,6 +223,29 @@ Note that only tricks above Vanilla difficulty are listed to reduce clutter
     - Combat - Master
 
 ### Sector 1
+#### Animorphs
+- Destination: `Sector 1 (SRX) -- Tourian Eastern Hub`
+  - Without Space Jump, With Hi-Jump
+    - Wall Jump - Beginner
+- Destination: `Sector 1 (SRX) -- Animorphs Cache`
+  - Defeat the Yard (snail) with the Charge Beam flare
+    - Knowledge - Intermediate
+    - [Video demonstration](https://youtu.be/6Stz6EU-Zrc)
+#### Atmospheric Stabilizer Central
+- Destination: `Sector 1 (SRX) -- Charge Core Upper Access`
+  - Kill the parasite with the Charge Beam flare only
+    - Knowledge - Intermediate
+    - [Video demonstration](https://youtu.be/EYzjWUclb_0)
+  - Bypass the shielding around the parasite
+    - Damage Boost - Intermediate
+    - Knowledge - Intermediate
+    - [Video demonstration](https://youtu.be/Mp9YwFW3dLM)
+  - Kill with a shinespark started in Twin Junction East
+    - Knowledge - Intermediate
+    - Shinespark - Intermediate
+    - [Video demonstration](https://youtu.be/2biI4SB_wAs)
+- Destination: `Sector 1 (SRX) -- Twin Junctions West`
+  - Same tricks for destination above, excluding the trick required to come from Twin Junctions East
 #### Atmospheric Stabilizer Northeast
 - Destination: `Sector 1 (SRX) -- Twin Junctions West`
   - Start charging Speed Booster in Twin Junctions West. Destroy the Stabilizer Parasite with it.
@@ -255,6 +281,23 @@ Note that only tricks above Vanilla difficulty are listed to reduce clutter
     with it.
     - Knowledge - Intermediate
     - Shinespark - Advanced
+#### Charge Core Arena
+- Destination: Any Exit
+  - Entering the room for the first time locks all doors until the Beam Core-X is defeated
+- Location: `Sector 1 (SRX) -- Charge Core Arena -- Upper Item`
+  - Start from Central Save Station to charge the shinespark needed
+  - Trickless will require the Beam Core-X be defeated prior
+    - [Video demonstration](https://youtu.be/Z6_miH4qoQY)
+  - With Hi-Jump, before Beam Core-X
+    - Shinespark - Intermediate
+    - [Video demonstration](https://youtu.be/q7HKdMt4v3g)
+  - Without Hi-Jump, before Beam Core-X
+    - Shinespark - Advanced
+    - [Video demonstration](https://youtu.be/Fo8-jjuPdik)
+#### Charge Core Lower Access
+- Destination: `Sector 1 (SRX) -- Watering Hole`
+  - Start charging Speed Booster in Central Save Station to destroy the blocks
+    - Knowledge - Intermediate
 #### Hornoad Hole
 - Destination: `Sector 1 (SRX) -- Atmospheric Stabilizer Northwest`
   - Tricks required are the same as: Yameba Corridor → Entrance Lobby
@@ -266,6 +309,17 @@ Note that only tricks above Vanilla difficulty are listed to reduce clutter
     - Damage Run - Intermediate
     - [Part 1 Video, Getting to the door](https://youtu.be/VFbTQoMI0uA)
     - [Part 2 Video, Leaving the lava](https://youtu.be/pu2I2jaMrjI)
+- Location: `Sector 1 (SRX) -- Lava Lake -- Lower Item`
+  - Lava Dive with Varia only and 55 Energy
+    - Damage Run - Beginner
+  - Lava Dive with Gravity only and 80 Energy
+    - Damage Run - Beginner
+  - Suitless Lava Dive with 150 Energy
+    - Damage Run - Intermediate
+    - [Video demonstration](https://youtu.be/GUfsbWoRpzA)
+- Location: `Sector 1 (SRX) -- Lava Lake -- Upper Left Item`
+  - Charge a shinespark in Moto Motorway and carry it into the room
+    - Shinespark - Beginner
 #### Lava Lake Annex
 - Destination: `Sector 1 (SRX) -- Lava Lake`
   - Single Suit, 1 E-tank
@@ -274,6 +328,140 @@ Note that only tricks above Vanilla difficulty are listed to reduce clutter
     - Damage Run - Intermediate
     - [Part 1 Video, Getting to the door](https://youtu.be/jfuH3Epvxh8)
     - [Part 2 Video, Leaving the lava](https://youtu.be/RF2_8Y0PaVQ)
+#### Neo-Ridley Arena
+- Destination: `Sector 1 (SRX) -- Neo-Ridley Access`
+  - You've defeated Neo-Ridley and are exiting the room without Space Jump
+    - Wall Jump - Master
+    - Jump Extend - Master
+    - Jump Bomb Jump - Master
+    - [Video demonstration](https://youtu.be/3rfQghnP54o)
+- Location: `Sector 1 (SRX) -- Neo-Ridley Arena`
+  - Fighting the Core X
+    - With at least Ice Missile, without Super Missile
+      - Combat - Beginner
+    - Without Ice Missile or Super Missile
+      - Combat - Intermediate
+  - Fighting Neo-Ridley (4500 HP)
+    - Missiles only
+      - 100 Super Ice Diffusion Missiles hit or 113 Super Ice Missiles hit
+        - 700 Energy needed
+        - Combat - Intermediate
+      - 129 Super Diffusion Missiles hit or 150 Super Missiles hit
+        - 1200 Energy needed
+        - Combat - Advanced
+      - 180 Ice Diffusion Missiles hit or 225 Ice Missiles hit
+        - 1550 Energy needed
+        - Combat - Expert
+      - 300 Diffusion Missiles hit or 450 Base Missiles hit
+        - 1900 Energy needed
+        - Combat - Master
+    - Beams only
+      - Plasma Beam and Wide Beam with 750 Energy
+        - Combat - Intermediate
+      - Plasma Beam or all other beams
+        - 2050 Energy needed
+        - Combat - Expert
+      - Vanilla Beam damage and less than 550 Energy
+        - Combat - Expert
+      - Space Jump cheese method by staying in the upper corner
+        - Combat - Master
+#### Neo-Ridley Arena Access
+- Destination: `Sector 1 (SRX) -- Tourian Western Hub` or `Sector 1 (SRX) -- Neo-Ridley Arena`
+  - Pacifist no-hit, without freezing anything
+    - Combat - Advanced
+  - Ignore it all with 2 E-Tanks
+    - Damage Boost - Beginner
+#### Ripper Maze
+- Destination: `Sector 1 (SRX) -- Tourian Elevator`
+  - Pass the horizontal Ripper tunnel
+    - Ignore them with 50 Energy
+      - Damage Boost - Beginner
+    - Freeze them and clip through them
+      - Knowledge - Intermediate
+      - [Video demonstration](https://youtu.be/6TSAshOOI-Q)
+    - Dodge them
+      - Combat - Intermediate
+      - [Video demonstration](https://youtu.be/pmg_d94lKUQ)
+  - Pass the pair of Gerubus
+    - Dodge them with Morph Ball
+      - Combat - Beginner
+      - [Video demonstration](https://youtu.be/mpN1LGf4lmU)
+    - Ignore them with an E-Tank
+      - Damage Boost - Beginner
+  - Ascend the vertical Ripper tunnel
+    - With Screw Attack and without Space Jump
+      - Wall Jump - Beginner
+    - Freezing them without Space Jump
+      - Frozen Enemies - Intermediate
+      - Wall Jump - Intermediate
+      - [Video demonstration](https://youtu.be/1-vVlBiw0og)
+    - Ignore them with an E-Tank
+      - Damage Boost - Intermediate
+      - Hi-Jump and Wall Jump
+        - Wall Jump - Intermediate
+        - [Video demonstration](https://youtu.be/uyPIOm9rYyQ)
+      - Wall Jump only, need a second E-Tank
+        - Damage Boost - Advanced
+        - Wall Jump - Advanced
+        - [Video demonstration](https://youtu.be/twrTcGHR8SM)
+    - Space Jump No-Hit
+      - Combat - Expert
+      - [Video demonstration](https://youtu.be/M2fDkXlM8LU)
+- Destination: `Sector 1 (SRX) -- Yameba Corridor`
+  - Get above the vertical Ripper tunnel without Hi-Jump or Space Jump
+    - Wall Jump - Beginner
+  - Descend the vertical Ripper tunnel
+    - Ignore them with 50 Energy
+      - Damage Boost - Beginner
+    - Dodge them, no-hit
+      - Combat - Advanced
+      - [Video demonstration](https://youtu.be/66mAKLiF8z4)
+  - Pass the pair of Gerubus
+    - Dodge them with Morph Ball
+      - Combat - Beginner
+      - [Video demonstration](https://youtu.be/mpN1LGf4lmU)
+    - Ignore them with an E-Tank
+      - Damage Boost - Beginner
+  - Pass the horizontal Ripper tunnel
+    - Ignore them with 50 Energy
+      - Damage Boost - Beginner
+    - Freeze them and clip through them
+      - Knowledge - Intermediate
+      - [Video demonstration](https://youtu.be/6TSAshOOI-Q)
+    - Dodge them
+      - Combat - Intermediate
+      - [Video demonstration](https://youtu.be/X-rHiHQ7Sxw)
+- Location: `Sector 1 (SRX) -- Ripper Maze`
+  - Get above the vertical Ripper tunnel from the left with only Wall Jump
+    - Wall Jump - Beginner
+  - Break the missile blocks without Diffusion
+    - Knowledge - Advanced
+    - Use a frozen Ripper to stand on
+      - Frozen Enemies - Beginner
+    - Ledge grab and re-grab without Space Jump
+      - Movement - Intermediate
+      - [Video demonstration](https://youtu.be/8tUjNmvbRDE)
+#### Ripper Sauna
+- Destination: `Sector 1 (SRX) -- Tourian Trapdoor`
+  - Ignore the acid with 2 E-Tanks
+    - Damage Run - Intermediate
+    - [Video demonstration](https://youtu.be/BPF8pppB7po)
+  - Freeze the Rippers to avoid the acid
+    - Frozen Enemies - Advanced
+    - [Video demonstration](https://youtu.be/rjzsSJlkeKw)
+- Destination: `Sector 1 (SRX) -- Tourian Tower`
+  - Same tricks as above destination
+  - Without being able to Bomb Jump or use Jumpball
+    - Midair Morph - Intermediate
+#### Tourian Eastern Hub
+- Destination: The ladder, from the floor
+  - Without Space Jump, With Hi-Jump
+    - Wall Jump - Beginner
+  - Without Space Jump or Hi-Jump
+    - Wall Jump - Intermediate
+#### Tourian Tower
+- Destination: `Sector 1 (SRX) -- Tourian Checkpoint`
+  - Wall Jump - Beginner
 #### Tourian Trapdoor
 - Destination: `Sector 1 (SRX) -- Moto Manor` or `Sector 1 (SRX) -- Atmospheric Stabilizer Southeast`
   - Climb from the bottom of the room
@@ -288,6 +476,21 @@ Note that only tricks above Vanilla difficulty are listed to reduce clutter
       - [Video demonstration](https://youtu.be/rpQG_ZFJ2Wg)
       - Wall Jump - Intermediate
       - Frozen Enemies - Master
+#### Tourian Western Hub
+- Destination: `Sector 1 (SRX) -- Gold Pirate Crossing`
+  - Wall Jump - Beginner
+#### Twin Junctions Save Station
+- Destination: `Sector 1 (SRX) -- Wall Jump Tutorial`
+  - Midair Morph - Beginner
+#### Watering Hole
+- Location: `Sector 1 (SRX) -- Watering Hole`
+  - With Gravity Suit and Shinespark maintenance
+    - Shinespark - Advanced
+    - [Video demonstration](https://youtu.be/QnQD7K9hcB8)
+  - The "7-Frame Window" Trick
+    - No Gravity Suit, with Charge Beam
+    - Shinespark - Master
+    - [Video demonstration](https://youtu.be/7CrmoeqlIUk)
 #### Yameba Corridor
 - Destination: `Sector 1 (SRX) -- Atmospheric Stabilizer Northwest`
   - Ram the Geron with Speed Booster

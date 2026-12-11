@@ -342,13 +342,11 @@ AtmosphericStabilizerCentral.connections = [
         ),
         And(
             # Charge Beam flare only
-            # Video demonstration: https://youtu.be/EYzjWUclb_0
             Has("Charge Beam"),
             TricksEnabled({(TrickType.KNOWLEDGE.value, TrickDifficulty.INTERMEDIATE.value)})
         ),
         And(
             # Damage boost into the Geron to get past the shielding
-            # Video demonstration: https://youtu.be/Mp9YwFW3dLM
             HasAny("Charge Beam", "Missile Data"),
             TricksEnabled({
                 (TrickType.DAMAGE_BOOST.value, TrickDifficulty.INTERMEDIATE.value),
@@ -357,7 +355,6 @@ AtmosphericStabilizerCentral.connections = [
         ),
         And(
             # Shinespark kill from Twin Junction East
-            # Video demonstration: https://youtu.be/2biI4SB_wAs
             HasAll("Speed Booster", "Wave Beam"),
             TricksEnabled({
                 (TrickType.KNOWLEDGE.value, TrickDifficulty.INTERMEDIATE.value),
@@ -373,13 +370,11 @@ AtmosphericStabilizerCentral.connections = [
         ),
         And(
             # Charge Beam flare only
-            # Video demonstration: https://youtu.be/EYzjWUclb_0
             Has("Charge Beam"),
             TricksEnabled({(TrickType.KNOWLEDGE.value, TrickDifficulty.INTERMEDIATE.value)})
         ),
         And(
             # Damage boost into the Geron to get past the shielding
-            # Video demonstration: https://youtu.be/Mp9YwFW3dLM
             HasAny("Charge Beam", "Missile Data"),
             TricksEnabled({
                 (TrickType.DAMAGE_BOOST.value, TrickDifficulty.INTERMEDIATE.value),
@@ -500,10 +495,7 @@ TourianTower.connections = [
         HasAll("Morph Ball", "Screw Attack"),
         Or(
             Has("Space Jump"),
-            And(
-                Has("Wall Jump Boots"),
-                TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.BEGINNER.value)})
-            )
+            TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.BEGINNER.value)})
         )
     ))
 ]
@@ -555,10 +547,7 @@ GoldPirateCrossing.connections = [
 TourianWesternHub.connections = [
     Connection(GoldPirateCrossing, Or(
         Has("Space Jump"),
-        And(
-            Has("Wall Jump Boots"),
-            TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.BEGINNER.value)})
-        )
+        TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.BEGINNER.value)})
     )),
     Connection(TourianSaveWest, True_),
     Connection(GenesisHabitation, True_),
@@ -604,9 +593,6 @@ NeoRidleyArena.connections = [
             Has("Space Jump"),
             And(
                 # Woe be the man who enables max tricks
-                # Video demonstration: https://youtu.be/3rfQghnP54o
-                CanBomb(),
-                Has("Wall Jump Boots"),
                 TricksEnabled({
                     (TrickType.WALL_JUMP.value, TrickDifficulty.MASTER.value),
                     (TrickType.JUMP_EXTEND.value, TrickDifficulty.MASTER.value),
@@ -626,12 +612,9 @@ TourianEasternHub.connections = [
     )),
     Connection(TourianEasternHubLadder, Or(
         Has("Space Jump"),
+        TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.INTERMEDIATE.value)}),
         And(
-            Has("Wall Jump Boots"),
-            TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.INTERMEDIATE.value)})
-        ),
-        And(
-            HasAll("Hi-Jump", "Wall Jump Boots"),
+            Has("Hi-Jump"),
             TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.BEGINNER.value)})
         )
     ))
@@ -645,7 +628,7 @@ Animorphs.connections = [
     Connection(TourianEasternHub, Or(
         Has("Space Jump"),
         And(
-            HasAll("Hi-Jump", "Wall Jump Boots"),
+            Has("Hi-Jump"),
             TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.BEGINNER.value)})
         )
     )),
@@ -657,7 +640,6 @@ Animorphs.connections = [
                 Or(
                     Has("Wave Beam"),
                     # Charge flare on corner
-                    # Video demonstration: https://youtu.be/6Stz6EU-Zrc
                     TricksEnabled({(TrickType.KNOWLEDGE.value, TrickDifficulty.INTERMEDIATE.value)})
                 )
             ),
@@ -688,7 +670,6 @@ RipperMazeRight.connections = [
             HasAny("Morph Ball", "Screw Attack"),
             And(
                 # Glitch through frozen Ripper
-                # Video demonstration: https://youtu.be/6TSAshOOI-Q
                 CanFreezeEnemies(2),
                 TricksEnabled({(TrickType.KNOWLEDGE.value, TrickDifficulty.INTERMEDIATE.value)})
             ),
@@ -697,7 +678,6 @@ RipperMazeRight.connections = [
                 TricksEnabled({(TrickType.DAMAGE_BOOST.value, TrickDifficulty.BEGINNER.value)})
             ),
             # Dodge
-            # Video demonstration: https://youtu.be/pmg_d94lKUQ
             TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.INTERMEDIATE.value)})
         ),
         Or(
@@ -705,7 +685,6 @@ RipperMazeRight.connections = [
             CanClearEnemy(enemy=Enemy.GERUBUS, enemy_count=2),
             And(
                 # Dodge
-                # Video demonstration: https://youtu.be/mpN1LGf4lmU
                 Has("Morph Ball"),
                 TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.BEGINNER.value)})
             ),
@@ -720,44 +699,34 @@ RipperMazeRight.connections = [
                 Has("Screw Attack"),
                 Or(
                     Has("Space Jump"),
-                    And(
-                        Has("Wall Jump Boots"),
-                        TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.BEGINNER.value)})
-                    )
+                    TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.BEGINNER.value)})
                 )
             ),
             And(
-                # Video demonstration: https://youtu.be/1-vVlBiw0og
                 CanFreezeEnemies(3),
                 Or(
                     Has("Space Jump"),
-                    And(
-                        Has("Wall Jump Boots"),
-                        TricksEnabled({
-                            (TrickType.WALL_JUMP.value, TrickDifficulty.INTERMEDIATE.value),
-                            (TrickType.FROZEN_ENEMIES.value, TrickDifficulty.INTERMEDIATE.value)
-                        })
-                    )
+                    TricksEnabled({
+                        (TrickType.WALL_JUMP.value, TrickDifficulty.INTERMEDIATE.value),
+                        (TrickType.FROZEN_ENEMIES.value, TrickDifficulty.INTERMEDIATE.value)
+                    })
                 )
             ),
             And(
                 # Damage Boost
-                # Video demonstration: https://youtu.be/uyPIOm9rYyQ
                 HasEnergy(101),
                 TricksEnabled({(TrickType.DAMAGE_BOOST.value, TrickDifficulty.INTERMEDIATE.value)}),
                 Or(
                     Has("Space Jump"),
                     And(
-                        HasAll("Hi-Jump", "Wall Jump Boots"),
+                        Has("Hi-Jump"),
                         TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.INTERMEDIATE.value)})
                     )
                 )
             ),
             And(
                 # Damage Boost, Wall Jump only
-                # Video demonstration: https://youtu.be/twrTcGHR8SM
                 HasEnergy(201),
-                Has("Wall Jump Boots"),
                 TricksEnabled({
                     (TrickType.WALL_JUMP.value, TrickDifficulty.ADVANCED.value),
                     (TrickType.DAMAGE_BOOST.value, TrickDifficulty.ADVANCED.value)
@@ -765,7 +734,6 @@ RipperMazeRight.connections = [
             ),
             And(
                 # Space Jump No-Hit
-                # Video demonstration: https://youtu.be/M2fDkXlM8LU
                 Has("Space Jump"),
                 TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.EXPERT.value)})
             )
@@ -778,16 +746,12 @@ RipperMazeLeft.connections = [
     Connection(RipperMazeRight, And(
         Or(
             CanJumpHigh(),
-            And(
-                Has("Wall Jump Boots"),
-                TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.BEGINNER.value)})
-            )
+            TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.BEGINNER.value)})
         ),
         Or(
             # Pass triple Rippers
             Has("Screw Attack"),
             CanFreezeEnemies(3),
-            # Video demonstration: https://youtu.be/66mAKLiF8z4
             TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.ADVANCED.value)}),
             And(
                 HasEnergy(50),
@@ -799,7 +763,6 @@ RipperMazeLeft.connections = [
             CanClearEnemy(enemy=Enemy.GERUBUS),
             And(
                 # Dodge
-                # Video demonstration: https://youtu.be/mpN1LGf4lmU
                 Has("Morph Ball"),
                 TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.BEGINNER.value)})
             ),
@@ -813,7 +776,6 @@ RipperMazeLeft.connections = [
             HasAny("Morph Ball", "Screw Attack"),
             And(
                 # Glitch through frozen Ripper
-                # Video demonstration: https://youtu.be/6TSAshOOI-Q
                 CanFreezeEnemies(2),
                 TricksEnabled({(TrickType.KNOWLEDGE.value, TrickDifficulty.INTERMEDIATE.value)})
             ),
@@ -822,7 +784,6 @@ RipperMazeLeft.connections = [
                 TricksEnabled({(TrickType.DAMAGE_BOOST.value, TrickDifficulty.BEGINNER.value)})
             ),
             # Dodge
-            # Video demonstration: https://youtu.be/X-rHiHQ7Sxw
             TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.INTERMEDIATE.value)})
         )
     )),
@@ -843,18 +804,16 @@ ChargeCoreArena.locations = [
     FusionLocation("Sector 1 (SRX) -- Charge Core Arena -- Core X", True,
                    CanClearEnemy(enemy=Enemy.CORE_X_CHARGE)),
     FusionLocation("Sector 1 (SRX) -- Charge Core Arena -- Upper Item", False, And(
-        Has("Speed Booster"),
+        TricksEnabled({(TrickType.SHINESPARK.value, TrickDifficulty.VANILLA.value)}),
         Or(
             And(
-                # Trickless
-                # Video demonstration: https://youtu.be/Z6_miH4qoQY
+                # Vanilla
                 Has("Hi-Jump"),
                 IsLocationCollected("Sector 1 (SRX) -- Charge Core Arena -- Core X"),
             ),
-            # Video demonstration: https://youtu.be/Fo8-jjuPdik
+            # Before the Beam Core-X
             TricksEnabled({(TrickType.SHINESPARK.value, TrickDifficulty.ADVANCED.value)}),
             And(
-                # Video demonstration: https://youtu.be/q7HKdMt4v3g
                 Has("Hi-Jump"),
                 TricksEnabled({(TrickType.SHINESPARK.value, TrickDifficulty.INTERMEDIATE.value)})
             )
@@ -864,13 +823,12 @@ ChargeCoreArena.locations = [
 
 WateringHole.locations = [
     FusionLocation("Sector 1 (SRX) -- Watering Hole", False, And(
-        Has("Speed Booster"),
+        TricksEnabled({(TrickType.SHINESPARK.value, TrickDifficulty.VANILLA.value)}),
         CanBallJump(),
         Or(
             Has("Gravity Suit"),
             And(
-                # The 7-frame Window
-                # Video demonstration: https://youtu.be/7CrmoeqlIUk
+                # The 7-Frame Window
                 Has("Charge Beam"),
                 TricksEnabled({(TrickType.SHINESPARK.value, TrickDifficulty.MASTER.value)})
             )
@@ -883,7 +841,6 @@ WateringHole.locations = [
             ),
             CanScrewAttackUnderwater(),
             # Maintain spark until Sciser is dead
-            # Video demonstration: https://youtu.be/QnQD7K9hcB8
             TricksEnabled({(TrickType.SHINESPARK.value, TrickDifficulty.ADVANCED.value)})
         )
     ))
@@ -912,7 +869,6 @@ LavaLake.locations = [
             CanLavaDive(),
             And(
                 # Suitless
-                # Video demonstration: https://youtu.be/GUfsbWoRpzA
                 HasEnergy(150),
                 TricksEnabled({(TrickType.DAMAGE_RUN.value, TrickDifficulty.INTERMEDIATE.value)})
             ),
@@ -932,10 +888,7 @@ LavaLake.locations = [
     )),
     FusionLocation("Sector 1 (SRX) -- Lava Lake -- Upper Left Item", False, Or(
         Has("Space Jump"),
-        And(
-            Has("Speed Booster"),
-            TricksEnabled({(TrickType.SHINESPARK.value, TrickDifficulty.BEGINNER.value)})
-        )
+        TricksEnabled({(TrickType.SHINESPARK.value, TrickDifficulty.BEGINNER.value)})
     )),
     FusionLocation("Sector 1 (SRX) -- Lava Lake -- Upper Right Item", False, True_),
 ]
@@ -946,50 +899,88 @@ AnimorphsCache.locations = [
 
 NeoRidleyArena.locations = [
     FusionLocation("Sector 1 (SRX) -- Neo-Ridley Arena", True, And(
-        CanClearEnemy(enemy=Enemy.CORE_X_SCREW),
+        Or(
+            # Fight the Core X
+            CanDo30MissileDamage(),
+            And(
+                Or(
+                    CanDo25MissileDamage(),
+                    CanDo20MissileDamage()
+                ),
+                TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.BEGINNER.value)})
+            ),
+            And(
+                Has("Missile Data"),
+                TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.INTERMEDIATE.value)})
+            )
+        ),
         Or(
             # Diddle the Riddle
-            And(
-                # Space Jump Cheese
-                HasAll("Space Jump", "Charge Beam"),
-                TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.MASTER.value)})
-            ),
             # Missiles Only
-            CanDo45MissileDamage(100),
-            CanDo40MissileDamage(113),
-            CanDo35MissileDamage(129),
-            CanDo30MissileDamage(150),
-            CanDo25MissileDamage(180),
-            CanDo20MissileDamage(225),
-            CanDo15MissileDamage(300),
-            HasMissileAmmo(450),
             And(
-                # Beams only
+                Or(
+                    CanDo45MissileDamage(100),
+                    CanDo40MissileDamage(113)
+                ),
+                TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.INTERMEDIATE.value)}),
+                HasEnergy(700)
+            ),
+            And(
+                Or(
+                    CanDo35MissileDamage(129),
+                    CanDo30MissileDamage(150)
+                ),
+                TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.ADVANCED.value)}),
+                HasEnergy(1200)
+            ),
+            And(
+                Or(
+                    CanDo25MissileDamage(180),
+                    CanDo20MissileDamage(225)
+                ),
+                TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.EXPERT.value)}),
+                HasEnergy(1550)
+            ),
+            And(
+                Or(
+                    CanDo15MissileDamage(300),
+                    HasMissileAmmo(450)
+                ),
+                TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.MASTER.value)}),
+                HasEnergy(1900)
+            ),
+            # Beams only
+            And(
                 Has("Charge Beam"),
                 Or(
                     And(
+                        # Space Jump Cheese
+                        Has("Space Jump"),
+                        TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.MASTER.value)})
+                    ),
+                    And(
                         # All Beam
                         HasAll("Ice Beam", "Plasma Beam", "Wave Beam", "Wide Beam"),
-                        HasEnergy(161)
+                        HasEnergy(160)
                     ),
                     And(
                         # Vanilla Beam damage
                         HasAll("Plasma Beam", "Wide Beam"),
                         HasAny("Ice Beam", "Wave Beam"),
                         Or(
-                            HasEnergy(551),
+                            HasEnergy(550),
                             TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.EXPERT.value)})
                         )
                     ),
                     And(
                         # Plasma & Wide only
                         HasAll("Plasma Beam", "Wide Beam"),
-                        HasEnergy(751),
+                        HasEnergy(750),
                         TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.INTERMEDIATE.value)})
                     ),
                     And(
                         # Plasma Only or All but
-                        HasEnergy(2051),
+                        HasEnergy(2050),
                         TricksEnabled({(TrickType.COMBAT.value, TrickDifficulty.EXPERT.value)}),
                         Or(
                             Has("Plasma Beam"),
@@ -1007,19 +998,17 @@ RipperMazeLeft.locations = [
         Has("Morph Ball"),
         Or(
             CanJumpHigh(),
-            And(
-                Has("Wall Jump Boots"),
-                TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.BEGINNER.value)})
-            )
+            TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.BEGINNER.value)})
         ),
         Or(
+            # With Diffusion
             CanDo15MissileDamage(),
+            # Without Diffusion
             And(
                 TricksEnabled({(TrickType.KNOWLEDGE.value, TrickDifficulty.ADVANCED.value)}),
                 HasMissileAmmo(3),
                 Or(
                     Has("Space Jump"),
-                    # Video demonstration: https://youtu.be/8tUjNmvbRDE
                     TricksEnabled({(TrickType.GENERIC_MOVEMENT.value, TrickDifficulty.INTERMEDIATE.value)}),
                     And(
                         CanFreezeEnemies(3),
@@ -1030,10 +1019,7 @@ RipperMazeLeft.locations = [
         ),
         Or(
             CanBallJump(),
-            And(
-                TricksEnabled({(TrickType.MIDAIR_MORPH.value, TrickDifficulty.BEGINNER.value)}),
-                CanPONR()
-            )
+            CanPONR()
         )
     ))
 ]
