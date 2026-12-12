@@ -5,7 +5,7 @@ from ..FusionRegion import connection_to
 
 from ..regions.MainDeck import *
 from ..regions.Sector1 import Sector1EntranceElevatorBottom, TourianElevatorTop
-from ..regions.Sector2 import Sector2EntranceElevatorBottom, OvergrownEntranceTunnel
+from ..regions.Sector2 import Sector2EntranceElevatorBottom, OvergrownEntrance
 from ..regions.Sector3 import Sector3EntranceElevatorBottom
 from ..regions.Sector4 import Sector4EntranceElevatorBottom
 from ..regions.Sector5 import Sector5EntranceElevatorBottom
@@ -125,7 +125,7 @@ OperationsDeckElevatorTop.connections = [
 
 # Not a tube, but connects to another sector
 SiloTunnelLeft.connections = [
-    Connection(OvergrownEntranceTunnel, True_()),
+    Connection(OvergrownEntrance, True_()),
     Connection(SiloTunnelRight, Or(
         CanDestroyBombBlocks(tunnel=True),
         IsLocationCollected("Sector 2 (TRO) -- Nettori Arena")

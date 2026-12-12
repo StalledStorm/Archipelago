@@ -58,6 +58,9 @@ class HiddenRecharge(FusionRegion):
 class Kago(FusionRegion):
     name = "Sector 2 (TRO) - Kago Room"
 
+class KagoItem(FusionRegion):
+    name = "Sector 2 (TRO) - Kago Room (Item)"
+
 class KihunterHallway(FusionRegion):
     name = "Sector 2 (TRO) - Kihunter Hallway"
 
@@ -93,9 +96,6 @@ class OvergrownCheckpoint(FusionRegion):
 
 class OvergrownEntrance(FusionRegion):
     name = "Sector 2 (TRO) - Overgrown Entrance"
-
-class OvergrownEntranceTunnel(FusionRegion):
-    name = "Sector 2 (TRO) - Overgrown Entrance (Tunnel)"
 
 class OvergrownHallway(FusionRegion):
     name = "Sector 2 (TRO) - Overgrown Hallway"
@@ -187,7 +187,6 @@ sector_2_regions = [
     OvergrownCache,
     OvergrownCheckpoint,
     OvergrownEntrance,
-    OvergrownEntranceTunnel,
     OvergrownHallway,
     OvergrownSpire,
     OwtchOffice,
