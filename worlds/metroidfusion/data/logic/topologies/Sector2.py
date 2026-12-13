@@ -3,13 +3,232 @@ from ..Requirement import Requirement, PONRRequirement
 from ..VariableConnection import VariableConnection
 from ..Requirements import *
 from ..FusionLocation import FusionLocation
+from ..FusionRegion import connection_to
 
-from ..regions.MainDeck import SectorHubElevator2Top
+from ..regions.MainDeck import SectorHubElevator2Top, SiloTunnelLeft
 from ..regions.Sector1 import Sector1TubeRight
 from ..regions.Sector2 import *
 from ..regions.Sector4 import Sector4TubeLeft
 
+from ..rules.FusionRule import *
+from ..rules.FusionTrick import TrickType, TrickDifficulty
+from ..FusionEnemy import Enemy
+from rule_builder.rules import (True_, False_, And, Or, Has, HasAll, HasAllCounts, HasAny,
+                                HasAnyCount, HasFromList, HasFromListUnique, HasGroup, HasGroupUnique,
+                                CanReachLocation, CanReachRegion, CanReachEntrance)
+
+
+# Elevator and Tube Connections
+Sector2EntranceElevatorBottom.connections = [
+    VariableConnection(SectorHubElevator2Top, True_()),
+    Connection(EntranceNavigation, True_())
+]
+
+Sector2TubeLeft.connections = [
+    VariableConnection(Sector1TubeRight, True_()),
+    Connection(KagoItem, Has("Screw Attack"))
+]
+
+Sector2TubeRight.connections = [
+    VariableConnection(Sector4TubeLeft, True_()),
+    Connection(SecurityAccess, Has("Screw Attack"))
+]
+
+OvergrownEntrance.connections = [
+    Connection(SiloTunnelLeft, And(
+        Has("Morph Ball"),
+        IsLocationCollected("Sector 2 (TRO) -- Nettori Arena"),
+        Or(
+            Has("Space Jump"),
+            And(
+                # Video demonstration: https://youtu.be/wMkvuz92ZwE
+                CanClearEnemy(enemy=Enemy.KIHUNTER_AIR, enemy_count=2),
+                CanDestroyBombBlocks(chain=True),
+                TricksEnabled({(TrickType.SHINESPARK.value, TrickDifficulty.BEGINNER.value)})
+            ),
+            And(
+                # Video demonstration: https://youtu.be/Zdyr1CPJCr4
+                CanFreezeEnemies(2, diff_ammo=1),
+                TricksEnabled({(TrickType.FROZEN_ENEMIES.value, TrickDifficulty.INTERMEDIATE.value)})
+            ),
+            And(
+                # Video demonstration: https://youtu.be/jZdNjWwfv08
+                Has("Hi-Jump"),
+                TricksEnabled({
+                    (TrickType.JUMP_BOMB_JUMP.value, TrickDifficulty.MASTER.value),
+                    (TrickType.WALL_JUMP.value, TrickDifficulty.MASTER.value)
+                })
+            )
+        )
+    )),
+    Connection(OvergrownHallway, Or(
+        CanPONR(),
+        connection_to(OvergrownEntrance, SiloTunnelLeft)
+    ))
+]
+
+
 # Region Connections
+EntranceNavigation.connections = [
+    Connection(Sector2EntranceElevatorBottom, True_()),
+    Connection(EntranceSave, True_())
+]
+
+EntranceSave.connections = [
+    Connection(EntranceNavigation, True_()),
+    Connection(EntranceRecharge, True_())
+]
+
+EntranceRecharge.connections = [
+    Connection(EntranceSave, True_()),
+    Connection(EntranceLobby, True_())
+]
+
+EntranceLobby.connections = [
+    Connection(EntranceRecharge, True_()),
+    Connection(Kago, True_()),
+    Connection(CourtyardAccess, True_()),
+    Connection(DessgeegaDorm, CanDestroyBombBlocks(tunnel=True)),
+    Connection(KihunterHallway, And(
+        CanPowerBomb(),
+        Or(
+            CanJumpHigh(),
+            TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.BEGINNER.value)})
+        )
+    )),
+    Connection(LobbyCache, Has("Level 1 Keycard")),
+    Connection(SecurityCorridor, True_())
+]
+
+Kago.connections = [
+    Connection(EntranceLobby, True_()),
+    Connection(KagoItem, Or(
+        HasAny("Screw Attack", "Space Jump"),
+        And(
+            # Video demonstration: https://youtu.be/5R2Ua15sYGM
+            CanFreezeEnemies(2),
+            Or(
+                Has("Hi-Jump"),
+                TricksEnabled({(TrickType.FROZEN_ENEMIES.value, TrickDifficulty.BEGINNER.value)})
+            )
+        ),
+        And(
+            # Video demonstration: https://youtu.be/MC8EAAKgN-c
+            Has("Hi-Jump"),
+            Or(
+                TricksEnabled({(TrickType.GENERIC_MOVEMENT.value, TrickDifficulty.INTERMEDIATE.value)}),
+                And(
+                    HasEnergy(34),
+                    TricksEnabled({(TrickType.DAMAGE_BOOST.value, TrickDifficulty.BEGINNER.value)})
+                )
+            )
+        ),
+        And(
+            # Kago Jump
+            # Video demonstration: https://youtu.be/SyBz4LLiKaI
+            HasEnergy(34),
+            TricksEnabled({
+                (TrickType.DAMAGE_BOOST.value, TrickDifficulty.EXPERT.value),
+                (TrickType.WALL_JUMP.value, TrickDifficulty.MASTER.value)
+            })
+        ),
+        # Video demonstration: https://youtu.be/Vj4czMXvx4M
+        TricksEnabled({(TrickType.SHINESPARK.value, TrickDifficulty.BEGINNER.value)})
+    ))
+]
+
+KagoItem.connections = [
+    Connection(Sector2TubeLeft, Has("Screw Attack")),
+    Connection(EntranceLobby, Or(
+        HasAny("Screw Attack", "Space Jump"),
+        CanFreezeEnemies(2),
+        # Assume the shinespark trick occurred to get here
+        TricksEnabled({(TrickType.SHINESPARK.value, TrickDifficulty.BEGINNER.value)}),
+        And(
+            # Video demonstration: https://youtu.be/MC8EAAKgN-c?t=9
+            Has("Hi-Jump"),
+            TricksEnabled({(TrickType.GENERIC_MOVEMENT.value, TrickDifficulty.INTERMEDIATE.value)})
+        ),
+        # Video demonstration: https://youtu.be/cbgXDxu9rmU
+        TricksEnabled({(TrickType.GENERIC_MOVEMENT.value, TrickDifficulty.ADVANCED.value)}),
+        And(
+            # Video demonstration: https://youtu.be/2_3yWlyZrYQ
+            HasEnergy(34),
+            TricksEnabled({(TrickType.DAMAGE_BOOST.value, TrickDifficulty.BEGINNER.value)})
+        )
+    ))
+]
+
+SecurityCorridor.connections = [
+    Connection(EntranceLobby, True_()),
+    Connection(SecurityAccess, True_())
+]
+
+SecurityAccess.connections = [
+    Connection(SecurityCorridor, True_()),
+    Connection(Sector2TubeRight, Has("Screw Attack")),
+    Connection(L1Security, Or(
+        CanPONR(),
+        HasAny("Space Jump", "Level 1 Keycard")
+    ))
+]
+
+L1Security.connections = [
+    Connection(SecurityAccess, HasAny("Space Jump", "Level 1 Keycard")),
+    Connection(CrumbleCity, And(
+        Has("Screw Attack"),
+        Or(
+            Has("Space Jump"),
+            And(
+                # Video demonstration: https://youtu.be/pEP-Sys6cJI
+                HasAll("Hi-Jump", "Level 1 Keycard"),
+                TricksEnabled({
+                    (TrickType.KNOWLEDGE.value, TrickDifficulty.ADVANCED.value),
+                    (TrickType.SHINESPARK.value, TrickDifficulty.EXPERT.value)
+                })
+            ),
+            And(
+                # Video demonstration: https://youtu.be/A0e_o5otNC4
+                Has("Hi-Jump"),
+                TricksEnabled({
+                    (TrickType.WALL_JUMP.value, TrickDifficulty.ADVANCED.value),
+                    (TrickType.SHINESPARK.value, TrickDifficulty.EXPERT.value)
+                })
+            ),
+            And(
+                # Video demonstration: https://youtu.be/Gt3qi5ueffc
+                Has("Morph Ball"),
+                TricksEnabled({
+                    (TrickType.WALL_JUMP.value, TrickDifficulty.MASTER.value),
+                    (TrickType.JUMP_EXTEND.value, TrickDifficulty.MASTER.value)
+                })
+            )
+        )
+    ))
+]
+
+CrumbleCity.connections = [
+    Connection(L1Security, And(
+        Has("Screw Attack"),
+        Or(
+            Has("Space Jump"),
+            # Video demonstration: https://youtu.be/g_jse1Z8TUE?t=12
+            TricksEnabled({(TrickType.WALL_JUMP.value, TrickDifficulty.BEGINNER.value)}),
+            # Video demonstration: https://youtu.be/g_jse1Z8TUE
+            TricksEnabled({(TrickType.SHINESPARK.value, TrickDifficulty.BEGINNER.value)})
+        )
+    )),
+    Connection(SecurityAccess, And(
+        connection_to(CrumbleCity, L1Security),
+        # Video demonstration: https://youtu.be/qF0QoBiFf-g
+        TricksEnabled({
+            (TrickType.GENERIC_MOVEMENT.value, TrickDifficulty.INTERMEDIATE.value),
+            (TrickType.JUMP_EXTEND.value, TrickDifficulty.ADVANCED.value)
+        })
+    ))
+]
+
+
 Sector2Hub.connections = [
     VariableConnection(SectorHubElevator2Top, []),
     Connection(Sector2TubeLeft, [
@@ -25,7 +244,7 @@ Sector2Hub.connections = [
             CanBallJump(),
             PONRRequirement("PONR - To Zig-Zag-Zone")
         ])
-    ], one_way=True),
+    ], two_way=True),
     Connection(Sector2ZazabiZoneUpper, [
         CanBomb(),
         CanPowerBomb(power_bomb_ammo_needed=2)
@@ -51,7 +270,7 @@ Sector2LeftSide.connections = [
                 HasHiJump()
             ])
         ])
-    ], one_way=True),
+    ], two_way=True),
     Connection(Sector2ZazabiZone, [
         Requirement("", [
             CanBomb(),
@@ -60,7 +279,7 @@ Sector2LeftSide.connections = [
             CanJumpHigh(),
             PONRRequirement(),
         ])
-    ], one_way=True)
+    ], two_way=True)
 ]
 
 Sector2TubeLeft.connections = [
@@ -91,7 +310,7 @@ Sector2ZazabiZone.connections = [
             PONRRequirement("PONR - To Zig-Zag-Zone"),
             CanBallJump()
         ])
-    ], one_way=True),
+    ], two_way=True),
     Connection(Sector2NettoriZone, [
         HasSpaceJump()
     ]),
@@ -114,7 +333,7 @@ Sector2ZazabiZoneUpper.connections = [
             CanJumpHigh(),
             PONRRequirement("PONR - Drop Down Cathedral")
         ])
-    ], one_way=True)
+    ], two_way=True)
 ]
 
 # Item Locations
